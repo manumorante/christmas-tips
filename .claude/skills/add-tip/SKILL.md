@@ -9,4 +9,4 @@ description: Add a Christmas tip to the list. Use when Manu gives a new tip ("a√
    `<li id="tip-N"><p>Text.</p></li>`
 2. Keep Manu's wording; fix only dictation errors and punctuation.
 3. Pull, commit to `main` (`feat: add tip N`), push.
-4. Check that https://christmas-tip.vercel.app shows it.
+4. Check that https://christmas-tips.vercel.app shows it.
