@@ -5,7 +5,7 @@ description: Add a Christmas tip to the list. Use when Manu gives a new tip ("a√
 
 # Add a tip
 
-1. Append to the `<ol class="tips">` list in `index.html`, with the next id:
+1. With the Edit tool, not sed/perl (they double-encode accents), append to the `<ol class="tips">` list in `index.html`, with the next id:
    `<li id="tip-N"><p>Text.</p></li>`
 2. Manu gives the idea, not the final text. Polish it into a tip: short, in Spanish, teasing and slightly sharp, but above all kind. Keep the idea and Manu's funny words ("pip√≠").
    Never add, move or swap a detail (place, person, moment) Manu didn't give. If one is open (which door?), ask before writing.
