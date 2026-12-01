@@ -85,9 +85,20 @@
   .tips a{display:block;color:inherit;text-decoration:none}
   .tips a:hover p::after{border-color:rgba(255,226,140,.95)}
   .tips a:focus-visible{outline:2px solid var(--gold-solid);outline-offset:6px}
-  /* Advent calendar: each tip is a day of December; the next one waits, dimmed */
+  /* Advent calendar: today's tip leads, big; tomorrow is a line under it; previous days follow, smaller */
   .tips time{display:block;margin-bottom:.5em;font-size:.6em;font-style:italic;color:#d8b464;text-shadow:none}
-  .tips .soon p{font-style:italic;color:rgba(251,243,220,.5);filter:saturate(.55) brightness(.75)}
+  .label{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:24px;
+       font:700 18px/1 Cinzel,serif;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap;color:var(--gold-solid)}
+  .label::before,.label::after{content:"";flex:0 1 56px;height:1px;background:currentColor;opacity:.6}
+  .today .tips p{font-size:clamp(32px,4vw + 18px,52px)}
+  .next{margin-top:28px;text-align:center;font-style:italic;font-size:clamp(20px,1.4vw + 14px,24px);color:rgba(251,243,220,.7)}
+  .next time{color:#d8b464}
+  .past{margin-top:96px}
+  .past .tips{gap:56px}
+  .past .tips li + li::before{top:-36px}
+  .past .tips p{font-size:clamp(22px,1.6vw + 15px,28px);padding:clamp(26px,5vw,36px) clamp(22px,5vw,40px)}
+  .past .tips p::before{font-size:20px}
+  .past .tips time{font-size:.72em}
   /* Fixed gold; a light band crosses it quickly every few seconds */
   @keyframes sweep{0%,88%{background-position:100% 0,0 0}100%{background-position:0 0,0 0}}
 
@@ -122,12 +133,20 @@
           d="M120 16L128.2 38.7L152.3 39.5L133.3 54.3L140 77.5L120 64L100 77.5L106.7 54.3L87.7 39.5L111.8 38.7Z"/>
   </svg>
 
-  <ol class="tips"></ol>
+  <section class="today">
+    <h2 class="label" hidden></h2>
+    <ol class="tips"></ol>
+    <p class="next" hidden></p>
+  </section>
+  <section class="past" hidden>
+    <h2 class="label">Días anteriores</h2>
+    <ol class="tips"></ol>
+  </section>
 </main>
 <script src="https://unpkg.com/lenis@1.3.27/dist/lenis.min.js"></script>
 <script type="module">
   // Each tip is one day of December and opens at midnight, Spanish time, for everyone.
-  // Tips can be published ahead: until their day, tomorrow's shows as a closed card.
+  // Tips can be published ahead: until their day, only tomorrow's date shows, under today's tip.
   const YEAR = 2026
   const tips = await (await fetch('tips.json')).json()
   const dateFormat = new Intl.DateTimeFormat('es', { day: 'numeric', month: 'long' })
@@ -136,32 +155,44 @@
   const today = isoDate(y, m, d)
   const tomorrow = isoDate(y, m, d + 1)
 
-  function card(day, text, open) {
-    const li = document.createElement('li')
-    const p = document.createElement('p')
+  function dateTag(day) {
     const time = document.createElement('time')
     time.dateTime = isoDate(YEAR, 12, day)
     time.textContent = dateFormat.format(new Date(YEAR, 11, day))
-    p.append(time, text)
+    return time
+  }
+
+  function card({ day, text }) {
+    const li = document.createElement('li')
+    li.id = `tip-${day}`
     li.style.counterSet = `tip ${day}`
-    if (open) {
-      li.id = `tip-${day}`
-      const a = document.createElement('a')
-      a.href = `#${li.id}`
-      a.append(p)
-      li.append(a)
-    } else {
-      li.className = 'soon'
-      li.append(p)
-    }
+    const a = document.createElement('a')
+    a.href = `#${li.id}`
+    const p = document.createElement('p')
+    p.append(dateTag(day), text)
+    a.append(p)
+    li.append(a)
     return li
   }
 
-  const list = document.querySelector('.tips')
-  for (const { day, text } of tips) {
-    if (isoDate(YEAR, 12, day) <= today) list.append(card(day, text, true))
+  const open = tips.filter(({ day }) => isoDate(YEAR, 12, day) <= today)
+  const latest = open.at(-1)
+  if (latest) {
+    const label = document.querySelector('.today .label')
+    label.textContent = isoDate(YEAR, 12, latest.day) === today ? 'Hoy' : 'Último consejo'
+    label.hidden = false
+    document.querySelector('.today .tips').append(card(latest))
   }
-  if (tomorrow.startsWith(`${YEAR}-12-`)) list.append(card(Number(tomorrow.slice(8)), 'Vuelve mañana', false))
+  if (tomorrow.startsWith(`${YEAR}-12-`)) {
+    const next = document.querySelector('.next')
+    next.append(dateTag(Number(tomorrow.slice(8))), ' · Vuelve mañana')
+    next.hidden = false
+  }
+  const past = open.slice(0, -1).reverse()
+  if (past.length) {
+    document.querySelector('.past .tips').append(...past.map(card))
+    document.querySelector('.past').hidden = false
+  }
 
   const lenis = new Lenis({ autoRaf: true, anchors: true })
   // The tips arrive after load, so the browser could not jump to a shared #tip-N by itself
