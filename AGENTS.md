@@ -1,6 +1,6 @@
 # Christmas Tips
 
-A list of Christmas tips, one `<li>` each in `index.html`. Static, no build.
+An Advent calendar: one Christmas tip per day of December, one `<li>` each in `index.html`. Static, no build.
 
 - Tips in Spanish; everything else in English.
 - Commit straight to `main`. Each push deploys to https://christmas-tips.vercel.app (Vercel).
