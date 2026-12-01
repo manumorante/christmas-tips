@@ -5,7 +5,6 @@ Grouped by the moment of December they fit: each tip goes out while it is still 
 
 ## Principios de diciembre: preparar la casa
 
-- Antes de comprar adornos nuevos, abre la caja del año pasado. Ya tienes tres estrellas.
 - Prueba las luces antes de colgarlas. Descubrir la bombilla fundida en lo alto del árbol no es una tradición.
 - Decora con villancicos de fondo. Si vas a desenredar luces, que sea con banda sonora.
 - Deja que los niños decoren el árbol. Ya lo recolocarás tú cuando se duerman.
