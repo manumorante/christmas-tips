@@ -3,7 +3,7 @@
 Candidates for the Advent calendar, to polish with Manu. Published tips live in `tips.json`.
 Grouped by the moment of December they fit: each tip goes out while it is still useful.
 
-## Preparativos: adornos y casa (principios de diciembre)
+## Principios de diciembre: preparar la casa
 
 - Antes de comprar adornos nuevos, abre la caja del año pasado. Ya tienes tres estrellas.
 - Prueba las luces antes de colgarlas. Descubrir la bombilla fundida en lo alto del árbol no es una tradición.
