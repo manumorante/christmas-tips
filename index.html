@@ -76,9 +76,8 @@
   .tips p{color:var(--carved-ink);text-shadow:var(--carved);
        padding:clamp(36px,7vw,60px) clamp(24px,6vw,60px) clamp(40px,7vw,64px);
        font-size:clamp(26px,1.2vw + 20px,32px);line-height:1.3}
-  /* The action first; the joke on its own line under it. Each in lines of a readable length */
-  .tips .lead,.tips .quip{display:block;max-width:34ch;text-wrap:pretty}
-  .tips .quip{margin-top:.6em}
+  /* One carved text; a line break in tips.json starts a new line, with no gap between lines */
+  .tips .text{display:block;text-wrap:pretty;white-space:pre-line}
   /* "DÍA" and its number, both in brass: the word a little smaller, centred on the number's height */
   .tips .day{display:flex;align-items:center;gap:.25em;margin-bottom:.4em;font-size:56px}
   .tips .day .brass:first-child{font-size:.7em}
@@ -227,10 +226,7 @@
     const a = document.createElement('a')
     a.href = `#tip-${day}`
     const p = document.createElement('p')
-    // A tip is an action and a joke: split at the first ". " or ": ". One sentence stays whole
-    const [, lead = text, quip] = text.match(/^(.+?[.:])\s+(.+)$/s) ?? []
-    p.append(dayTag(day), span('lead', lead))
-    if (quip) p.append(span('quip', quip))
+    p.append(dayTag(day), span('text', text))
     a.append(p)
     li.append(a)
     return li
