@@ -5,10 +5,7 @@ Grouped by the moment of December they fit: each tip goes out while it is still 
 
 ## Principios de diciembre: preparar la casa
 
-- Prueba las luces antes de colgarlas. Descubrir la bombilla fundida en lo alto del árbol no es una tradición.
-- Decora con villancicos de fondo. Si vas a desenredar luces, que sea con banda sonora.
 - Deja que los niños decoren el árbol. Ya lo recolocarás tú cuando se duerman.
-- Baja este puente las cajas del altillo. La que pone «NAVIDAD» suele traer los apuntes de la ESO, así que conviene dejar margen.
 
 ## Regalos y compras (mediados de diciembre)
 
