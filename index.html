@@ -104,12 +104,9 @@
   .label{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:24px;
        font:700 18px/1 Cinzel,serif;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap;color:var(--gold-solid)}
   .label::before,.label::after{content:"";flex:0 1 56px;height:1px;background:currentColor;opacity:.6}
-  .back{display:block;width:fit-content;margin:0 auto 32px;padding:8px 12px;
-       font:700 16px/1 Cinzel,serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-solid);text-decoration:none}
-  .back:hover{color:#efdcaa}
-  .back:focus-visible{outline:2px solid var(--gold-solid);outline-offset:4px}
   .closed{text-align:center;font-size:clamp(22px,1.6vw + 15px,28px);color:rgba(251,243,220,.7)}
-  .calendar{margin-top:96px;scroll-margin-top:32px}
+  .calendar{margin-top:96px}
+  .days li{position:relative}
   .days{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:18px 12px}
   /* Each door: a small block of the same oak. Open: its number in screwed brass. Closed: darker, its number only carved */
   .days a,.days li > span{display:grid;place-items:center;aspect-ratio:1;border-radius:10px;background:var(--wood);
@@ -121,6 +118,8 @@
   .days a:focus-visible{outline:2px solid var(--gold-solid);outline-offset:4px}
   .days [data-state=today] a{box-shadow:var(--bevel), 0 5px 0 #4e2c14, 0 6px 0 #2a160a,
        0 0 0 9px var(--pine), 0 0 0 11px var(--gold-solid), 0 0 26px rgba(255,210,120,.45)}
+  /* The day on show: a gold bar under its door */
+  .days [data-selected]::after{content:"";position:absolute;left:25%;right:25%;bottom:-13px;height:3px;border-radius:2px;background:var(--gold-solid)}
 
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
 </style>
@@ -154,12 +153,11 @@
   </svg>
 
   <section class="today">
-    <a class="back" href="#calendario" hidden>← Calendario</a>
-    <h2 class="label" hidden></h2>
+    <h2 class="label" hidden>Hoy</h2>
     <ol class="tips"></ol>
     <p class="closed" hidden>Este día aún no se abre.</p>
   </section>
-  <section class="calendar" id="calendario">
+  <section class="calendar">
     <h2 class="label">Calendario</h2>
     <ol class="days"></ol>
   </section>
@@ -168,9 +166,9 @@
 <script type="module">
   // Each tip is one day of December and opens at midnight, Spanish time, for everyone.
   // Tips can be published ahead: until their day, its door in the calendar stays closed.
-  // Routes live in the hash: none is the home (latest tip + calendar), #tip-N is day N alone.
+  // One view: a tip on top, the calendar always under it. #tip-N picks the tip; with no hash, the latest open one.
   const YEAR = 2026
-  const DAYS = 31
+  const DAYS = 24
   const tips = await (await fetch('tips.json')).json()
   const byDay = new Map(tips.map(tip => [tip.day, tip]))
   const dateFormat = new Intl.DateTimeFormat('es', { day: 'numeric', month: 'long' })
@@ -254,38 +252,21 @@
 
   $('.days').append(...Array.from({ length: DAYS }, (_, i) => door(i + 1)))
 
-  function render() {
+  function render(scroll) {
     const n = Number(location.hash.match(/^#tip-(\d+)$/)?.[1])
-    const day = n >= 1 && n <= DAYS ? n : 0
-    const label = $('.today .label')
-    const list = $('.today .tips')
-    list.replaceChildren()
-    $('.back').hidden = !day
-    $('.calendar').hidden = Boolean(day)
-    $('.closed').hidden = true
-    label.hidden = true
-
-    if (day) {
-      document.title = `${dateFormat.format(new Date(YEAR, 11, day))} · ${homeTitle}`
-      if (dayState(day) === 'locked') $('.closed').hidden = false
-      else list.append(card(byDay.get(day)))
-      lenis.scrollTo(0, { immediate: true })
-      return
-    }
-
-    document.title = homeTitle
-    const latest = tips.filter(tip => dayState(tip.day) !== 'locked').at(-1)
-    if (latest) {
-      label.textContent = dayState(latest.day) === 'today' ? 'Hoy' : 'Último consejo'
-      label.hidden = false
-      list.append(card(latest))
-    }
-    // Coming back from a day lands on the calendar, where the reader left it
-    lenis.scrollTo(location.hash === '#calendario' ? $('.calendar') : 0, { immediate: true })
+    const day = n >= 1 && n <= DAYS ? n : tips.filter(tip => dayState(tip.day) !== 'locked').at(-1)?.day
+    const shown = day && dayState(day) !== 'locked'
+    $('.today .tips').replaceChildren(...(shown ? [card(byDay.get(day))] : []))
+    $('.closed').hidden = !day || shown
+    $('.today .label').hidden = !shown || dayState(day) !== 'today'
+    document.title = day === n ? `${dateFormat.format(new Date(YEAR, 11, day))} · ${homeTitle}` : homeTitle
+    for (const [i, li] of [...$('.days').children].entries()) li.toggleAttribute('data-selected', i + 1 === day)
+    // A door may be far below the tip, mostly on a phone: back to the top, where the tip is
+    if (scroll) lenis.scrollTo(0)
   }
 
-  addEventListener('hashchange', render)
-  render()
+  addEventListener('hashchange', () => render(true))
+  render(false)
 </script>
 </body>
 </html>
