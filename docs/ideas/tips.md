@@ -8,6 +8,7 @@ Grouped by the moment of December they fit: each tip goes out while it is still 
 - Prueba las luces antes de colgarlas. Descubrir la bombilla fundida en lo alto del árbol no es una tradición.
 - Decora con villancicos de fondo. Si vas a desenredar luces, que sea con banda sonora.
 - Deja que los niños decoren el árbol. Ya lo recolocarás tú cuando se duerman.
+- Baja este puente las cajas del altillo. La que pone «NAVIDAD» suele traer los apuntes de la ESO, así que conviene dejar margen.
 
 ## Regalos y compras (mediados de diciembre)
 
@@ -15,6 +16,8 @@ Grouped by the moment of December they fit: each tip goes out while it is still 
 - En el amigo invisible, veinte euros son veinte. No «veinte y algo».
 - Antes de envolver, quita el precio. Sí, también el de la parte de abajo.
 - Escribe una tarjeta a mano, aunque sea de tres líneas. Un audio se escucha; una tarjeta se guarda.
+- Compra el celo antes que los regalos. El 24 a medianoche no hay bazar abierto, y envolver con tiritas queda raro.
+- Reserva ya la cena con los amigos. La semana que viene solo quedan la mesa junto al baño y una que cojea.
 
 ## Antes de las fiestas (semana del 24)
 
@@ -22,6 +25,7 @@ Grouped by the moment of December they fit: each tip goes out while it is still 
 - Silencia las notificaciones del trabajo hasta el 7 de enero. El correo no se va a ir a ninguna parte; tú sí.
 - Silencia el grupo de la familia hasta el 26. El vídeo del cuñado bailando seguirá ahí.
 - Lleva tuppers a casa de tu madre. Vas a volver con comida para una semana; mejor que sea en los tuyos.
+- A ese amigo que solo felicitas con un sticker, este año llámalo. Si no lo coge, mándale el sticker: tradición cumplida.
 
 ## Cenas y comidas (24 y 25)
 
