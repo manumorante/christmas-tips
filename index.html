@@ -21,24 +21,29 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23d8b464' d='M50 4 61 38 97 38 68 59 79 94 50 72 21 94 32 59 3 38 39 38Z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=EB+Garamond:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Grenze:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.27/dist/lenis.css">
 <style>
   :root{
     --pine:#071a10; --pine-2:#0e2c1c;
     --ink:#fbf3dc;
-    --gold-loop: linear-gradient(135deg,
-      #5c3f0c 0%, #a47a2c 12%, #e6cd8a 24%, #f7ecd0 30%, #cfa752 38%,
-      #946a1e 50%, #c09640 62%, #efdcaa 72%, #b08532 82%, #5c3f0c 100%);
     --gold-solid:#c49a46;
-    --velvet: radial-gradient(ellipse at 50% 25%, #9a1b27 0%, #6d0e18 55%, #4a0710 100%);
-    --cedar:
-      linear-gradient(180deg, rgba(255,214,160,.16), transparent 35%, rgba(0,0,0,.35)),
-      repeating-linear-gradient(94deg, #b0643a 0 4px, #9c5530 4px 7px, #c07446 7px 13px, #a65d34 13px 17px);
+    /* One solid block of dark oak. The grain is SVG noise stretched sideways */
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='400'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' stitchTiles='stitch' baseFrequency='.003 .12' numOctaves='3' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .25 0 0 0 0 .1 1 0 0 0 -.38'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+    --wood: var(--grain), radial-gradient(ellipse at 50% 20%, #9a6238, #84502b 60%, #6e3f1f);
+    /* The block's thickness: a darker side under its face, then its shadow on the table */
+    --bevel: inset 0 2px 1px rgba(255,220,170,.3), inset 0 -3px 2px rgba(30,12,3,.5);
+    --block: var(--bevel), inset 0 0 40px rgba(30,12,3,.4), 0 10px 0 #4e2c14, 0 11px 0 #2a160a, 0 36px 40px -14px rgba(0,0,0,.85);
+    /* Carved in: the cut is the same wood in shadow, a warm brown rather than black.
+       Light catches the lower lip of the cut */
+    --carved-ink:rgba(58,26,8,.85);
+    --carved: 0 1px 0 rgba(255,214,160,.35);
+    /* Raised brass figures, as if screwed onto the wood */
+    --brass: linear-gradient(180deg, #fbeab8, #e0bb68 35%, #a8792c 60%, #6e4c16);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{background:var(--pine)}
-  body{min-height:100dvh;color:var(--ink);font-family:"EB Garamond",Georgia,serif;
+  body{min-height:100dvh;color:var(--ink);font-family:Grenze,Georgia,serif;
        background:
          radial-gradient(ellipse at 50% -8%, rgba(214,172,72,.22), transparent 50%),
          radial-gradient(ellipse at 50% 115%, var(--pine-2), transparent 60%),
@@ -58,53 +63,65 @@
   @keyframes twinkle{50%{opacity:.15}}
 
   main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:40px 16px 96px}
+  [hidden]{display:none!important}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
   .crest{display:block;width:min(340px,80vw);margin:0 auto 36px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.55))}
   .crest .star{transform-origin:120px 50px;animation:glint 4s ease-in-out infinite}
   @keyframes glint{50%{filter:brightness(1.25) drop-shadow(0 0 6px rgba(255,226,140,.7))}}
 
-  /* Each tip: a cedar chest with iron hardware → gold fillet → red velvet mat */
-  .tips{list-style:none;counter-reset:tip;display:grid;gap:72px}
-  .tips li{position:relative;counter-increment:tip;padding:16px;border-radius:6px;background:var(--cedar);
-       box-shadow:0 22px 40px -18px #000, inset 0 0 0 1px rgba(0,0,0,.5)}
-  .iron{position:absolute;z-index:1;width:52px;pointer-events:none}
-  .iron.tl{top:-7px;left:-7px} .iron.tr{top:-7px;right:-7px;transform:scaleX(-1)}
-  .iron.bl{bottom:-7px;left:-7px;transform:scaleY(-1)} .iron.br{bottom:-7px;right:-7px;transform:scale(-1,-1)}
-  .iron.hasp{top:-8px;left:50%;width:34px;translate:-50% 0}
-  .tips li + li::before{content:"";position:absolute;left:50%;top:-44px;width:180px;height:16px;transform:translateX(-50%);
-       background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 16'%3E%3Cg fill='%23c49a46'%3E%3Cpath d='M0 8h70v1H0zM110 8h70v1h-70z'/%3E%3Cpath d='M90 0l2.4 5.6L98 8l-5.6 2.4L90 16l-2.4-5.6L82 8l5.6-2.4z'/%3E%3Ccircle cx='76' cy='8.5' r='2'/%3E%3Ccircle cx='104' cy='8.5' r='2'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
-  .tips p{position:relative;text-align:center;text-wrap:balance;
-       border:3px solid transparent;border-radius:2px;background:var(--velvet) padding-box, var(--gold-loop) border-box;
-       padding:clamp(34px,7vw,56px) clamp(26px,6vw,56px);
-       font-size:clamp(28px,3.4vw + 16px,44px);line-height:1.22;text-shadow:0 2px 6px rgba(0,0,0,.45)}
-  .tips p::before{content:counter(tip,upper-roman);display:block;width:fit-content;margin:0 auto .45em;
-       font:700 26px/1 Cinzel,serif;letter-spacing:.12em;text-shadow:none;
-       background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.85) 50%,transparent 60%) 100% 0/300% 100% no-repeat, var(--gold-loop);
-       -webkit-background-clip:text;background-clip:text;color:transparent;
-       animation:sweep 7s ease-in-out infinite}
-  .tips p::after{content:"";position:absolute;inset:12px;border:1px solid rgba(214,172,72,.45);pointer-events:none;transition:border-color .3s}
-  /* The whole tip links to its own anchor, to share it */
-  .tips li{scroll-margin-top:32px}
-  .tips a{display:block;color:inherit;text-decoration:none}
-  .tips a:hover p::after{border-color:rgba(255,226,140,.95)}
+  /* Each tip: one solid block of wood, its words carved in and its day in raised brass */
+  .tips{list-style:none}
+  .tips li{border-radius:22px;background:var(--wood);box-shadow:var(--block)}
+  .tips p{color:var(--carved-ink);text-shadow:var(--carved);
+       padding:clamp(36px,7vw,60px) clamp(24px,6vw,60px) clamp(40px,7vw,64px);
+       font-size:clamp(26px,1.2vw + 20px,32px);line-height:1.3}
+  /* The action first; the joke on its own line under it. Each in lines of a readable length */
+  .tips .lead,.tips .quip{display:block;max-width:34ch;text-wrap:pretty}
+  .tips .quip{margin-top:.6em}
+  /* "DÍA" and its number, both in brass: the word a little smaller, centred on the number's height */
+  .tips .day{display:flex;align-items:center;gap:.25em;margin-bottom:.4em;font-size:56px}
+  .tips .day .brass:first-child{font-size:.7em}
+
+  /* Brass letters and figures, screwed flat onto the wood: barely any shadow */
+  .brass{display:flex;gap:.06em;width:fit-content;font:700 1em/1 Cinzel,serif;font-variant-numeric:lining-nums;text-shadow:none;
+       filter:drop-shadow(0 1px 0 #4a300a) drop-shadow(0 1px 1px rgba(30,12,3,.35))}
+  .brass i{position:relative;font-style:normal}
+  .brass b{font-weight:inherit;background:var(--brass);-webkit-background-clip:text;background-clip:text;color:transparent}
+  /* One plated screw per piece, a domed disc with a slot, above the brass */
+  .brass i::before{content:"";position:absolute;z-index:1;width:.125em;height:.125em;border-radius:50%;translate:-50% -50%;
+       background:linear-gradient(45deg,transparent 40%,rgba(70,45,10,.9) 41% 59%,transparent 60%), radial-gradient(circle at 35% 30%,#fff7dc,#dcb86a 45%,#7a5418);
+       box-shadow:0 0 0 .5px rgba(60,40,10,.7)}
+  /* The point nearest each piece's centre on a stroke wide enough for the screw, measured on Cinzel's outlines */
+  [data-g="0"]::before{left:22%;top:45%} [data-g="1"]::before{left:49%;top:44%} [data-g="2"]::before{left:60%;top:47%} [data-g="3"]::before{left:67%;top:48%}
+  [data-g="4"]::before{left:60%;top:44%} [data-g="5"]::before{left:50%;top:42%} [data-g="6"]::before{left:71%;top:44%} [data-g="7"]::before{left:49%;top:17%}
+  [data-g="8"]::before{left:49%;top:45%} [data-g="9"]::before{left:28%;top:47%} [data-g="D"]::before{left:25%;top:45%} [data-g="Í"]::before{left:49%;top:48%}
+  [data-g="A"]::before{left:56%;top:42%}
+  /* The whole tip links to its own day view, to share it */
+  .tips a{display:block;border-radius:inherit;color:inherit;text-decoration:none;transition:filter .3s}
+  .tips a:hover{filter:brightness(1.04)}
   .tips a:focus-visible{outline:2px solid var(--gold-solid);outline-offset:6px}
-  /* Advent calendar: today's tip leads, big; tomorrow is a line under it; previous days follow, smaller */
-  .tips time{display:block;margin-bottom:.5em;font-size:.6em;font-style:italic;color:#d8b464;text-shadow:none}
+  /* Advent calendar: one tip at a time, big; under it, a door per day of December */
   .label{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:24px;
        font:700 18px/1 Cinzel,serif;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap;color:var(--gold-solid)}
   .label::before,.label::after{content:"";flex:0 1 56px;height:1px;background:currentColor;opacity:.6}
-  .today .tips p{font-size:clamp(32px,4vw + 18px,52px)}
-  .next{margin-top:28px;text-align:center;font-style:italic;font-size:clamp(20px,1.4vw + 14px,24px);color:rgba(251,243,220,.7)}
-  .next time{color:#d8b464}
-  .past{margin-top:96px}
-  .past .tips{gap:56px}
-  .past .tips li + li::before{top:-36px}
-  .past .tips p{font-size:clamp(22px,1.6vw + 15px,28px);padding:clamp(26px,5vw,36px) clamp(22px,5vw,40px)}
-  .past .tips p::before{font-size:20px}
-  .past .tips time{font-size:.72em}
-  /* Fixed gold; a light band crosses it quickly every few seconds */
-  @keyframes sweep{0%,88%{background-position:100% 0,0 0}100%{background-position:0 0,0 0}}
+  .back{display:block;width:fit-content;margin:0 auto 32px;padding:8px 12px;
+       font:700 16px/1 Cinzel,serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-solid);text-decoration:none}
+  .back:hover{color:#efdcaa}
+  .back:focus-visible{outline:2px solid var(--gold-solid);outline-offset:4px}
+  .closed{text-align:center;font-size:clamp(22px,1.6vw + 15px,28px);color:rgba(251,243,220,.7)}
+  .calendar{margin-top:96px;scroll-margin-top:32px}
+  .days{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:18px 12px}
+  /* Each door: a small block of the same oak. Open: its number in screwed brass. Closed: darker, its number only carved */
+  .days a,.days li > span{display:grid;place-items:center;aspect-ratio:1;border-radius:10px;background:var(--wood);
+       font:700 clamp(22px,1vw + 18px,28px)/1 Cinzel,serif;font-variant-numeric:lining-nums;text-decoration:none;
+       box-shadow:var(--bevel), 0 5px 0 #4e2c14, 0 6px 0 #2a160a, 0 14px 16px -8px rgba(0,0,0,.8)}
+  .days li > span{background:linear-gradient(rgba(10,4,1,.45),rgba(10,4,1,.45)), var(--wood);color:var(--carved-ink);text-shadow:var(--carved)}
+  .days a{transition:filter .2s}
+  .days a:hover{filter:brightness(1.08)}
+  .days a:focus-visible{outline:2px solid var(--gold-solid);outline-offset:4px}
+  .days [data-state=today] a{box-shadow:var(--bevel), 0 5px 0 #4e2c14, 0 6px 0 #2a160a,
+       0 0 0 9px var(--pine), 0 0 0 11px var(--gold-solid), 0 0 26px rgba(255,210,120,.45)}
 
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
 </style>
@@ -138,99 +155,141 @@
   </svg>
 
   <section class="today">
+    <a class="back" href="#calendario" hidden>← Calendario</a>
     <h2 class="label" hidden></h2>
     <ol class="tips"></ol>
-    <p class="next" hidden></p>
+    <p class="closed" hidden>Este día aún no se abre.</p>
   </section>
-  <section class="past" hidden>
-    <h2 class="label">Días anteriores</h2>
-    <ol class="tips"></ol>
+  <section class="calendar" id="calendario">
+    <h2 class="label">Calendario</h2>
+    <ol class="days"></ol>
   </section>
 </main>
-<!-- Iron corners and hasp of the cedar chest, cloned into every tip -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <linearGradient id="iron" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#5a524d"/><stop offset=".5" stop-color="#2b2624"/><stop offset="1" stop-color="#151211"/>
-    </linearGradient>
-    <radialGradient id="stud" cx=".35" cy=".3" r=".8">
-      <stop offset="0" stop-color="#9a918a"/><stop offset=".5" stop-color="#3a3431"/><stop offset="1" stop-color="#111"/>
-    </radialGradient>
-    <g id="bracket">
-      <path d="M0 0H52V14H14V52H0Z" fill="url(#iron)" stroke="#000" stroke-opacity=".5"/>
-      <circle cx="7" cy="7" r="3.5" fill="url(#stud)"/><circle cx="30" cy="7" r="3" fill="url(#stud)"/>
-      <circle cx="45" cy="7" r="3" fill="url(#stud)"/><circle cx="7" cy="30" r="3" fill="url(#stud)"/>
-      <circle cx="7" cy="45" r="3" fill="url(#stud)"/>
-    </g>
-  </defs>
-</svg>
-<template id="hardware">
-  <svg class="iron tl" viewBox="0 0 52 52" aria-hidden="true"><use href="#bracket"/></svg>
-  <svg class="iron tr" viewBox="0 0 52 52" aria-hidden="true"><use href="#bracket"/></svg>
-  <svg class="iron bl" viewBox="0 0 52 52" aria-hidden="true"><use href="#bracket"/></svg>
-  <svg class="iron br" viewBox="0 0 52 52" aria-hidden="true"><use href="#bracket"/></svg>
-  <svg class="iron hasp" viewBox="0 0 34 46" aria-hidden="true">
-    <rect x="3" y="0" width="28" height="38" rx="5" fill="url(#iron)" stroke="#000" stroke-opacity=".5"/>
-    <circle cx="17" cy="30" r="7" fill="none" stroke="url(#stud)" stroke-width="3"/>
-    <circle cx="17" cy="9" r="3" fill="url(#stud)"/>
-  </svg>
-</template>
 <script src="https://unpkg.com/lenis@1.3.27/dist/lenis.min.js"></script>
 <script type="module">
   // Each tip is one day of December and opens at midnight, Spanish time, for everyone.
-  // Tips can be published ahead: until their day, only tomorrow's date shows, under today's tip.
+  // Tips can be published ahead: until their day, its door in the calendar stays closed.
+  // Routes live in the hash: none is the home (latest tip + calendar), #tip-N is day N alone.
   const YEAR = 2026
+  const DAYS = 31
   const tips = await (await fetch('tips.json')).json()
+  const byDay = new Map(tips.map(tip => [tip.day, tip]))
   const dateFormat = new Intl.DateTimeFormat('es', { day: 'numeric', month: 'long' })
   const isoDate = (year, month, day) => new Date(Date.UTC(year, month - 1, day)).toISOString().slice(0, 10)
   const [y, m, d] = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(new Date()).split('-').map(Number)
   const today = isoDate(y, m, d)
-  const tomorrow = isoDate(y, m, d + 1)
-  const hardware = document.getElementById('hardware')
+  const homeTitle = document.title
+  const $ = selector => document.querySelector(selector)
+  const lenis = new Lenis({ autoRaf: true })
 
-  function dateTag(day) {
+  // Which door a day of December shows: 'today', 'open' (a past day with its tip) or 'locked'.
+  // It also decides whether #tip-N may show its tip, so a closed day can't be read early.
+  function dayState(day) {
+    if (!byDay.has(day)) return 'locked'
+    const date = isoDate(YEAR, 12, day)
+    if (date === today) return 'today'
+    return date < today ? 'open' : 'locked'
+  }
+
+  function dayTag(day) {
     const time = document.createElement('time')
+    time.className = 'day'
     time.dateTime = isoDate(YEAR, 12, day)
-    time.textContent = dateFormat.format(new Date(YEAR, 11, day))
+    // The brass pieces read letter by letter, so a screen reader gets the plain words instead
+    time.append(brass('DÍA'), brass(day), span('sr', `Día ${day}`))
     return time
+  }
+
+  function span(className, text) {
+    const el = document.createElement('span')
+    el.className = className
+    el.textContent = text
+    return el
+  }
+
+  // Text in brass pieces, each with its screw (placed per glyph in CSS)
+  function brass(text) {
+    const el = document.createElement('span')
+    el.className = 'brass'
+    el.ariaHidden = 'true'
+    for (const glyph of String(text)) {
+      const i = document.createElement('i')
+      i.dataset.g = glyph
+      i.append(document.createElement('b'))
+      i.firstChild.textContent = glyph
+      el.append(i)
+    }
+    return el
   }
 
   function card({ day, text }) {
     const li = document.createElement('li')
-    li.id = `tip-${day}`
-    li.style.counterSet = `tip ${day}`
     const a = document.createElement('a')
-    a.href = `#${li.id}`
+    a.href = `#tip-${day}`
     const p = document.createElement('p')
-    p.append(dateTag(day), text)
+    // A tip is an action and a joke: split at the first ". " or ": ". One sentence stays whole
+    const [, lead = text, quip] = text.match(/^(.+?[.:])\s+(.+)$/s) ?? []
+    p.append(dayTag(day), span('lead', lead))
+    if (quip) p.append(span('quip', quip))
     a.append(p)
-    li.append(hardware.content.cloneNode(true), a)
+    li.append(a)
     return li
   }
 
-  const open = tips.filter(({ day }) => isoDate(YEAR, 12, day) <= today)
-  const latest = open.at(-1)
-  if (latest) {
-    const label = document.querySelector('.today .label')
-    label.textContent = isoDate(YEAR, 12, latest.day) === today ? 'Hoy' : 'Último consejo'
-    label.hidden = false
-    document.querySelector('.today .tips').append(card(latest))
-  }
-  if (tomorrow.startsWith(`${YEAR}-12-`)) {
-    const next = document.querySelector('.next')
-    next.append(dateTag(Number(tomorrow.slice(8))), ' · Vuelve mañana')
-    next.hidden = false
-  }
-  const past = open.slice(0, -1).reverse()
-  if (past.length) {
-    document.querySelector('.past .tips').append(...past.map(card))
-    document.querySelector('.past').hidden = false
+  function door(day) {
+    const li = document.createElement('li')
+    li.dataset.state = dayState(day)
+    const date = dateFormat.format(new Date(YEAR, 11, day))
+    if (li.dataset.state === 'locked') {
+      const span = document.createElement('span')
+      span.title = date
+      span.textContent = day
+      li.append(span)
+    } else {
+      const a = document.createElement('a')
+      a.href = `#tip-${day}`
+      a.ariaLabel = date
+      if (li.dataset.state === 'today') a.ariaCurrent = 'date'
+      a.append(brass(day))
+      li.append(a)
+    }
+    return li
   }
 
-  const lenis = new Lenis({ autoRaf: true, anchors: true })
-  // The tips arrive after load, so the browser could not jump to a shared #tip-N by itself
-  const target = document.getElementById(location.hash.slice(1))
-  if (target) lenis.scrollTo(target, { immediate: true })
+  $('.days').append(...Array.from({ length: DAYS }, (_, i) => door(i + 1)))
+
+  function render() {
+    const n = Number(location.hash.match(/^#tip-(\d+)$/)?.[1])
+    const day = n >= 1 && n <= DAYS ? n : 0
+    const label = $('.today .label')
+    const list = $('.today .tips')
+    list.replaceChildren()
+    $('.back').hidden = !day
+    $('.calendar').hidden = Boolean(day)
+    $('.closed').hidden = true
+    label.hidden = true
+
+    if (day) {
+      document.title = `${dateFormat.format(new Date(YEAR, 11, day))} · ${homeTitle}`
+      if (dayState(day) === 'locked') $('.closed').hidden = false
+      else list.append(card(byDay.get(day)))
+      lenis.scrollTo(0, { immediate: true })
+      return
+    }
+
+    document.title = homeTitle
+    const latest = tips.filter(tip => dayState(tip.day) !== 'locked').at(-1)
+    if (latest) {
+      label.textContent = dayState(latest.day) === 'today' ? 'Hoy' : 'Último consejo'
+      label.hidden = false
+      list.append(card(latest))
+    }
+    // Coming back from a day lands on the calendar, where the reader left it
+    lenis.scrollTo(location.hash === '#calendario' ? $('.calendar') : 0, { immediate: true })
+  }
+
+  addEventListener('hashchange', render)
+  render()
 </script>
 </body>
 </html>
