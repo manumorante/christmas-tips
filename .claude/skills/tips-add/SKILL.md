@@ -1,5 +1,5 @@
 ---
-name: add-tip
+name: tips-add
 description: Add the day's tip to the Advent calendar. Use when Manu gives a new tip ("añade este consejo").
 ---
 

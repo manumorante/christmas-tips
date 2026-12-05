@@ -7,4 +7,4 @@ An Advent calendar: one Christmas tip per day of December. Static, no build.
 - Tips in Spanish; everything else in English.
 - Commit straight to `main`. Each push deploys to https://christmas-tips.vercel.app (Vercel).
 - Design follows Design Bridge's Christmas packaging for Fortnum & Mason: extend it, don't replace it.
-- Skills: `/add-tip` publishes the day's tip; `/brainstorm-tips` invents new ones with Manu.
+- Skills: `/tips-add` publishes the day's tip; `/tips-brainstorm` invents new ones with Manu.
