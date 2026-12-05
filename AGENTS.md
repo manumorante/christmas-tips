@@ -1,6 +1,6 @@
 # Christmas Tips
 
-An Advent calendar: one Christmas tip per day of December. Static, no build.
+An Advent calendar: one Christmas tip per day from December 1 to 24. Static, no build.
 
 - Tips live in `tips.json`; `index.html` shows each one from midnight (Spanish time) of its day, plus tomorrow's closed card.
 - Tip drafts: `docs/ideas/tips.md`. The repo is public, so drafts are visible.
